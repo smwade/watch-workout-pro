@@ -1,0 +1,2 @@
+// Device signing is supplied by an ignored local file. Simulator builds can omit it.
+#include? "Local.xcconfig"

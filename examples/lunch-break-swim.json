@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "workouts": [
+    {
+      "id": "74D01BD9-8B94-4DAF-936A-EEECBF4FF0C0",
+      "name": "Lunch-break swim",
+      "sport": "swimming",
+      "unit": "yards",
+      "indoor": true,
+      "poolLength": 25,
+      "warmup": {
+        "name": "Easy warmup",
+        "goal": "distance",
+        "value": 300
+      },
+      "blocks": [
+        {
+          "repeats": 4,
+          "steps": [
+            {
+              "name": "Drill",
+              "goal": "distance",
+              "value": 50
+            },
+            {
+              "name": "Rest",
+              "role": "recovery",
+              "goal": "time",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "repeats": 8,
+          "steps": [
+            {
+              "name": "Steady freestyle",
+              "goal": "sendOff",
+              "value": 100,
+              "seconds": 105
+            }
+          ]
+        }
+      ],
+      "cooldown": {
+        "name": "Easy cooldown",
+        "goal": "distance",
+        "value": 200
+      },
+      "notes": "Eight 100s leaving every 1:45."
+    }
+  ]
+}

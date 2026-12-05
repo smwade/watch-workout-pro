@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog publisher · Watch Workout Pro</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:32px auto;padding:0 20px;background:#f6f5fa;color:#242133;font:16px/1.5 system-ui}h1{margin-bottom:0}h2{font-size:20px}section{padding:20px;background:white;border-radius:14px;margin:16px 0}label{display:block;margin:10px 0}input,textarea,select,button{font:inherit;max-width:100%}textarea,input[type=text],select{width:100%;padding:8px}textarea{min-height:190px;font:14px/1.4 monospace}button{cursor:pointer;padding:7px 12px;margin:4px;border:1px solid #bdb7cd;border-radius:8px;background:#f6f4fb}output{display:block;white-space:pre-wrap;color:#553486}fieldset{border:0;padding:0}
+</style>
+<h1>Catalog publisher</h1><p>Open your editorial catalog, review a coach’s submission, then download the edition for publication. Draft edits stay in your browser until you publish or download them.</p>
+<section><label>Open editorial.json <input type="file" id="open" accept=".json"></label></section>
+<fieldset disabled id="workspace">
+<section><h2>Review a submission</h2><label>Collection, program, or workout JSON file <input type="file" id="incoming" accept=".json"></label>
+<label>Public byline for this pack <input type="text" id="byline" maxlength="80"></label>
+<pre id="preview" style="white-space:pre-wrap"></pre><button id="accept">Add reviewed submission to draft</button></section>
+<section><h2>Edit the catalog</h2><label>Workout, collection, or program <select id="items"></select></label>
+<label>Edition content <textarea id="editor" spellcheck="false"></textarea></label><button id="apply">Apply edit</button><button id="withdraw">Withdraw selected item</button></section>
+<section><button id="publish" hidden>Publish to Explore</button><button id="download">Download editorial draft</button><p>Run the publishing command in the catalog guide to validate the edition and generate the app and web files.</p></section>
+</fieldset><output aria-live="polite" id="status"></output>
+<script>
+const el = id => document.getElementById(id);
+let draft, submission;
+function refresh(index=0) {
+  const items=el('items'); items.replaceChildren();
+  for(const key of ['workouts','packs']) {
+    for(const [i,item] of draft[key].entries()) {
+      items.add(new Option((item.kind || 'workout')+' · '+item.name,key+'/'+i));
+    }
+  }
+  items.selectedIndex=Math.min(index,items.length-1); show();
+}
+function selected() { const [key,i]=el('items').value.split('/'); return [key,Number(i)]; }
+function show() { const [key,i]=selected(); el('editor').value=JSON.stringify(draft[key]?.[i],null,2) || ''; }
+function action(id,event,fn) {
+  el(id).addEventListener(event,async()=>{ try { el('status').textContent=''; await fn(); } catch(e) {el('status').textContent=e.message;} });
+}
+action('open','change',async()=>{
+  const data=JSON.parse(await el('open').files[0].text());
+  if(data.schemaVersion!==1 || !Array.isArray(data.workouts) || !Array.isArray(data.packs)) throw Error('Open an editorial catalog.');
+  draft=data; submission=null; el('preview').textContent=''; el('workspace').disabled=false; refresh();
+});
+action('incoming','change',async()=>{
+  submission=null; el('preview').textContent='';
+  const data=JSON.parse(await el('incoming').files[0].text());
+  if(!Array.isArray(data.workouts) || !data.workouts.length || (data.packs?.length??0)>1) throw Error('Select one pack or a workout export.');
+  el('preview').textContent=JSON.stringify(data,null,2);
+  el('byline').value=data.packs?.[0]?.author || ''; submission=data;
+});
+action('accept','click',()=>{
+  if(!submission) throw Error('Select a submission first.');
+  const next=structuredClone(draft);
+  for(const key of ['workouts','packs']) {
+    for(const original of submission[key] || []) {
+      const item=structuredClone(original);
+      if(key==='packs') { item.author=el('byline').value.trim(); if(!item.author) throw Error('Enter the approved public byline.'); }
+      const index=next[key].findIndex(existing=>existing.id.toUpperCase()===item.id.toUpperCase());
+      if(index<0) next[key].push(item);
+      else if(confirm('Replace the current version of '+item.name+' everywhere it appears?')) next[key][index]=item;
+      else throw Error('Import cancelled. Draft kept.');
+    }
+  }
+  draft=next; submission=null; el('preview').textContent=''; refresh(); el('status').textContent='Submission added to draft.';
+});
+action('items','change',show);
+action('apply','click',()=>{
+  const [key,i]=selected(),item=JSON.parse(el('editor').value);
+  if(item.id!==draft[key][i].id) throw Error('Keep the published ID so links and references continue to work.');
+  draft[key][i]=item;refresh(el('items').selectedIndex);el('status').textContent='Edit applied to draft.';
+});
+action('withdraw','click',()=>{
+  const [key,i]=selected(), item=draft[key][i];
+  if(key==='workouts' && draft.packs.some(p=>p.slots.some(s=>s.workoutID.toUpperCase()===item.id.toUpperCase()))) throw Error('Remove this workout from its packs first.');
+  if(confirm('Withdraw '+item.name+' from the next edition?')) {draft[key].splice(i,1);refresh();}
+});
+action('download','click',()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='editorial.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+});
+if(location.origin==='https://wwp.pulshealth.com') {
+  let liveRevision;
+  el('publish').hidden=false;
+  fetch('/publisher/api/edition').then(async response=>{
+    if(!response.ok) throw Error('Sign in to load the live catalog.');
+    const edition=await response.json();
+    draft=edition.catalog;liveRevision=edition.revision;
+    el('workspace').disabled=false;refresh();
+    el('status').textContent='Loaded the live edition.';
+  }).catch(e=>{el('status').textContent=e.message;});
+  action('publish','click',async()=>{
+    if(!liveRevision) throw Error('Reload to retrieve the current catalog first.');
+    if(!confirm('Publish these '+draft.workouts.length+' workouts and '+draft.packs.length+' packs to everyone in Explore?')) return;
+    const result=await fetch('/publisher/api/publish',{method:'POST',headers:{'Content-Type':'application/json','If-Match':liveRevision},body:JSON.stringify(draft)});
+    if(!result.ok) throw Error(result.status===409 ? 'The live edition changed. Download your draft, then reload.' : 'Publish failed ('+result.status+'). Check your sign-in and draft.');
+    liveRevision=(await result.json()).revision;
+    el('status').textContent='Published. Explore will pick up this edition on its next refresh.';
+  });
+}
+</script></html>

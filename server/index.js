@@ -1,0 +1,10 @@
+import { mkdirSync } from 'node:fs';
+import { Store } from './store.js';
+import { createApp } from './app.js';
+const baseURL = process.env.PUBLIC_URL ?? 'http://localhost:3000';
+if (process.env.NODE_ENV === 'production' && (!baseURL.startsWith('https://') || !process.env.ENROLLMENT_KEY)) throw new Error('Production requires HTTPS PUBLIC_URL and ENROLLMENT_KEY.');
+mkdirSync(process.env.DATA_DIR ?? './data', { recursive: true, mode: 0o700 });
+const store = new Store(`${process.env.DATA_DIR ?? './data'}/connector.sqlite`);
+const app = createApp({ store, baseURL, shareURL: process.env.SHARE_URL, enrollmentKey: process.env.ENROLLMENT_KEY, appID: process.env.APPLE_APP_ID, appDownloadURL: process.env.APP_DOWNLOAD_URL, notificationOptions: { dataDir: process.env.DATA_DIR ?? './data' } });
+const server = app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0', () => process.stdout.write('Workout connector ready\n'));
+for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => server.close(() => { store.close(); process.exit(0); }));

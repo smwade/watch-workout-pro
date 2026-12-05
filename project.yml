@@ -1,0 +1,66 @@
+name: WatchWorkoutPro
+options:
+  bundleIdPrefix: com.ordinaryrocket
+  deploymentTarget:
+    iOS: '18.0'
+configFiles:
+  Debug: Configuration/Signing.xcconfig
+  Release: Configuration/Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    TARGETED_DEVICE_FAMILY: '1,2'
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: NO
+    CODE_SIGN_STYLE: Automatic
+  configs:
+    Debug:
+      ICLOUD_ENVIRONMENT: Development
+    Release:
+      ICLOUD_ENVIRONMENT: Production
+targets:
+  WatchWorkoutPro:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ordinaryrocket.watchworkoutpro
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIcon-Ocean AppIcon-Forest AppIcon-Rose AppIcon-Aurora AppIcon-Sunset AppIcon-Brushwork AppIcon-Spectrum"
+    entitlements:
+      path: App/WatchWorkoutPro.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.icloud-container-identifiers: ["iCloud.com.ordinaryrocket.watchworkoutpro", "iCloud.com.ordinaryrocket.workouttowatch"]
+        com.apple.developer.icloud-services: ["CloudKit"]
+        com.apple.developer.icloud-container-environment: "$(ICLOUD_ENVIRONMENT)"
+        com.apple.developer.associated-domains: ["applinks:wwp.pulshealth.com", "applinks:workouts.pulshealth.com", "applinks:workouts.ordinaryrocket.com"]
+  WatchWorkoutProTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: WatchWorkoutPro
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  WatchWorkoutProUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: WatchWorkoutPro
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  WatchWorkoutPro:
+    build:
+      targets:
+        WatchWorkoutPro: all
+    test:
+      targets: [WatchWorkoutProTests, WatchWorkoutProUITests]

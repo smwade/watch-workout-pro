@@ -1,0 +1,773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watch Workout Pro bundle versions 1 and 2",
+  "description": "Version 2 adds workout kinds, energy goals and typed alerts. Version 1 remains readable. Structural schema plus app/server semantic validation; the device validates actual WorkoutKit capabilities before preview/scheduling.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "workouts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "workouts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/workout"
+      }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "role": {
+          "enum": [
+            "work",
+            "recovery"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "distance",
+            "time",
+            "open",
+            "sendOff",
+            "energy"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "maximum": 100000,
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "number",
+          "maximum": 86400,
+          "minimum": 0
+        },
+        "heartRateZone": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "alert": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/alert"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "goal": {
+                "enum": [
+                  "distance",
+                  "time",
+                  "sendOff",
+                  "energy"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "goal": {
+                "const": "sendOff"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "seconds"
+            ],
+            "properties": {
+              "seconds": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        }
+      }
+    },
+    "workout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "sport"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sport": {
+          "enum": [
+            "swimming",
+            "running",
+            "cycling",
+            "strength",
+            "functionalStrength",
+            "hiit",
+            "core",
+            "mixedCardio",
+            "walking",
+            "hiking",
+            "rowing",
+            "elliptical",
+            "stairClimbing",
+            "jumpRope",
+            "yoga",
+            "pilates",
+            "boxing",
+            "kickboxing",
+            "dance",
+            "flexibility",
+            "cooldown",
+            "other"
+          ],
+          "description": "Activity mapping; availability is checked against WorkoutKit on the current device."
+        },
+        "unit": {
+          "enum": [
+            "meters",
+            "yards",
+            "kilometers",
+            "miles"
+          ]
+        },
+        "indoor": {
+          "type": "boolean"
+        },
+        "poolLength": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "warmup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/step"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cooldown": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/step"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "kind": {
+          "enum": [
+            "custom",
+            "singleGoal",
+            "pacer",
+            "swimBikeRun"
+          ]
+        },
+        "location": {
+          "enum": [
+            "indoor",
+            "outdoor",
+            "unknown"
+          ]
+        },
+        "swimmingLocation": {
+          "enum": [
+            "pool",
+            "openWater",
+            "unknown"
+          ]
+        },
+        "goal": {
+          "$ref": "#/$defs/step"
+        },
+        "pacerDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "pacerTime": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "activities": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/leg"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "blocks"
+            ],
+            "properties": {
+              "goal": {
+                "type": "null"
+              },
+              "pacerDistance": {
+                "type": "null"
+              },
+              "pacerTime": {
+                "type": "null"
+              },
+              "activities": {
+                "maxItems": 0,
+                "type": "array"
+              },
+              "blocks": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "singleGoal"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "goal"
+            ],
+            "properties": {
+              "warmup": {
+                "type": "null"
+              },
+              "cooldown": {
+                "type": "null"
+              },
+              "pacerDistance": {
+                "type": "null"
+              },
+              "pacerTime": {
+                "type": "null"
+              },
+              "activities": {
+                "maxItems": 0,
+                "type": "array"
+              },
+              "blocks": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "goal": {
+                "type": "object",
+                "properties": {
+                  "alert": {
+                    "type": "null"
+                  },
+                  "heartRateZone": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "pacer"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "pacerDistance",
+              "pacerTime"
+            ],
+            "properties": {
+              "goal": {
+                "type": "null"
+              },
+              "warmup": {
+                "type": "null"
+              },
+              "cooldown": {
+                "type": "null"
+              },
+              "activities": {
+                "maxItems": 0,
+                "type": "array"
+              },
+              "blocks": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "swimBikeRun"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "activities"
+            ],
+            "properties": {
+              "goal": {
+                "type": "null"
+              },
+              "warmup": {
+                "type": "null"
+              },
+              "cooldown": {
+                "type": "null"
+              },
+              "pacerDistance": {
+                "type": "null"
+              },
+              "pacerTime": {
+                "type": "null"
+              },
+              "blocks": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "activities": {
+                "type": "array",
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "leg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sport"
+      ],
+      "properties": {
+        "sport": {
+          "enum": [
+            "swimming",
+            "cycling",
+            "running"
+          ]
+        },
+        "location": {
+          "enum": [
+            "indoor",
+            "outdoor",
+            "unknown"
+          ]
+        },
+        "swimmingLocation": {
+          "enum": [
+            "pool",
+            "openWater",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "alert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "heartRateZone",
+            "heartRateRange",
+            "speedThreshold",
+            "speedRange",
+            "cadenceThreshold",
+            "cadenceRange",
+            "powerThreshold",
+            "powerRange",
+            "powerZone"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "upper": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "zone": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "unit": {
+          "enum": [
+            "countPerMinute",
+            "watts",
+            "metersPerSecond",
+            "kilometersPerHour",
+            "milesPerHour",
+            "secondsPerKilometer",
+            "secondsPerMile"
+          ]
+        },
+        "metric": {
+          "enum": [
+            "current",
+            "average"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "heartRateRange",
+                  "cadenceThreshold",
+                  "cadenceRange"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "countPerMinute"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "zone"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "powerThreshold",
+                  "powerRange"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "watts"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "zone"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "speedThreshold",
+                  "speedRange"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value",
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "metersPerSecond",
+                  "kilometersPerHour",
+                  "milesPerHour",
+                  "secondsPerKilometer",
+                  "secondsPerMile"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "zone"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "heartRateZone"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "zone"
+            ],
+            "properties": {
+              "zone": {
+                "type": "integer",
+                "maximum": 5
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "upper"
+                  ]
+                },
+                {
+                  "required": [
+                    "unit"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "powerZone"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "zone"
+            ],
+            "properties": {
+              "zone": {
+                "type": "integer",
+                "maximum": 7
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "upper"
+                  ]
+                },
+                {
+                  "required": [
+                    "unit"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "heartRateRange",
+                  "speedRange",
+                  "cadenceRange",
+                  "powerRange"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "upper"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "upper"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "heartRateRange",
+                  "heartRateZone",
+                  "cadenceRange",
+                  "cadenceThreshold",
+                  "powerZone"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "metric": {
+                "const": "current"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

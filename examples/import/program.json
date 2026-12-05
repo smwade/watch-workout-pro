@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "workouts": [
+    {
+      "id": "6AFFE020-9D96-4DAA-9783-392FB7D3849C",
+      "name": "Zone 2 Easy Run",
+      "sport": "running",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "36779A65-B0E2-4DF8-94CF-592C24DF1CDF",
+          "repeats": 1,
+          "steps": [
+            {
+              "id": "F0DCD5C1-7BA5-4A21-87C7-A3EE04E80535",
+              "name": "Stay in Zone 2",
+              "role": "work",
+              "goal": "time",
+              "value": 1200,
+              "alert": {
+                "kind": "heartRateZone",
+                "zone": 2
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Capture the Zone 2 target and live heart-rate view.",
+      "warmup": {
+        "id": "A6C2349C-5FF0-4999-947A-A1DACBA0C011",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "DE29D5BD-3F3F-4772-9CAE-BC69F1489C40",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "29CF08F9-33F8-419F-AD68-C6C469FD08D7",
+      "kind": "program",
+      "name": "Zone training program",
+      "author": "",
+      "summary": "Sample heart-rate zone workout.",
+      "slots": [
+        {
+          "id": "A9FA228B-069F-44BF-A11F-D898E6583015",
+          "workoutID": "6AFFE020-9D96-4DAA-9783-392FB7D3849C",
+          "week": 1,
+          "weekday": 2
+        }
+      ]
+    }
+  ]
+}

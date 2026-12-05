@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "workouts": [
+    {
+      "id": "712E1179-E053-468A-BA30-72829BB45B87",
+      "name": "Pace intervals",
+      "sport": "running",
+      "kind": "custom",
+      "unit": "kilometers",
+      "indoor": false,
+      "blocks": [
+        {
+          "repeats": 4,
+          "steps": [
+            {
+              "name": "Steady",
+              "goal": "time",
+              "value": 180,
+              "alert": {
+                "kind": "speedRange",
+                "value": 300,
+                "upper": 330,
+                "unit": "secondsPerKilometer",
+                "metric": "average"
+              }
+            },
+            {
+              "name": "Recover",
+              "role": "recovery",
+              "goal": "time",
+              "value": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9A765162-2193-4EDF-A9A7-CDC80FDF539C",
+      "name": "Energy goal",
+      "sport": "running",
+      "kind": "singleGoal",
+      "unit": "kilometers",
+      "indoor": false,
+      "goal": {
+        "goal": "energy",
+        "value": 200
+      }
+    },
+    {
+      "id": "8D0CFD79-E0F6-4886-9B77-5112A10F7516",
+      "name": "5K pacer",
+      "sport": "running",
+      "kind": "pacer",
+      "unit": "kilometers",
+      "indoor": false,
+      "pacerDistance": 5,
+      "pacerTime": 1500
+    },
+    {
+      "id": "DCD4A44B-E126-46B2-9828-78EF28F19084",
+      "name": "Triathlon",
+      "sport": "running",
+      "kind": "swimBikeRun",
+      "unit": "kilometers",
+      "indoor": false,
+      "activities": [
+        {
+          "sport": "swimming",
+          "swimmingLocation": "openWater"
+        },
+        {
+          "sport": "cycling",
+          "location": "outdoor"
+        },
+        {
+          "sport": "running",
+          "location": "outdoor"
+        }
+      ]
+    }
+  ]
+}

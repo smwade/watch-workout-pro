@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 2,
+  "workouts": [
+    {
+      "id": "6AFFE020-9D96-4DAA-9783-392FB7D3849C",
+      "name": "Zone 2 Easy Run",
+      "sport": "running",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "36779A65-B0E2-4DF8-94CF-592C24DF1CDF",
+          "repeats": 1,
+          "steps": [
+            {
+              "id": "F0DCD5C1-7BA5-4A21-87C7-A3EE04E80535",
+              "name": "Stay in Zone 2",
+              "role": "work",
+              "goal": "time",
+              "value": 1200,
+              "alert": {
+                "kind": "heartRateZone",
+                "zone": 2
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Capture the Zone 2 target and live heart-rate view.",
+      "warmup": {
+        "id": "A6C2349C-5FF0-4999-947A-A1DACBA0C011",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "DE29D5BD-3F3F-4772-9CAE-BC69F1489C40",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "84C8DE58-E196-420D-87F3-4D9D63B599FA",
+      "name": "Heart Rate Zone Ladder",
+      "sport": "running",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "FB0CDCFC-EC5F-48C8-A898-68D7D4C9328E",
+          "repeats": 1,
+          "steps": [
+            {
+              "id": "AA649CF8-B46C-4C4D-8ECB-7F0CAFA2D502",
+              "name": "Zone 2",
+              "role": "work",
+              "goal": "time",
+              "value": 180,
+              "alert": {
+                "kind": "heartRateZone",
+                "zone": 2
+              }
+            },
+            {
+              "id": "85A9364F-F560-4DAA-BF39-69C946018C5D",
+              "name": "Zone 3",
+              "role": "work",
+              "goal": "time",
+              "value": 180,
+              "alert": {
+                "kind": "heartRateZone",
+                "zone": 3
+              }
+            },
+            {
+              "id": "1B0D7709-68DD-4E6C-9D78-1618C983D841",
+              "name": "Zone 4",
+              "role": "work",
+              "goal": "time",
+              "value": 120,
+              "alert": {
+                "kind": "heartRateZone",
+                "zone": 4
+              }
+            },
+            {
+              "id": "C9B69D69-AA02-4FFE-BB08-BA9B9DF22CA0",
+              "name": "Zone 5",
+              "role": "work",
+              "goal": "time",
+              "value": 60,
+              "alert": {
+                "kind": "heartRateZone",
+                "zone": 5
+              }
+            },
+            {
+              "id": "A3FCD613-6F7F-43ED-B36A-97DE91B8E896",
+              "name": "Zone 1 recovery",
+              "role": "recovery",
+              "goal": "time",
+              "value": 180,
+              "alert": {
+                "kind": "heartRateZone",
+                "zone": 1
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Capture each target zone and the next-step preview.",
+      "warmup": {
+        "id": "9BF1EBA2-D131-4D7B-9CFC-F8448A855AA0",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "75DA3027-36DF-41C6-9CAE-022340A323C4",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "D034F902-1B62-4954-871C-D36B325AFBBF",
+      "name": "Heart Rate Tempo",
+      "sport": "running",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "03082473-E8E0-4225-9FEC-3907EC3D6C97",
+          "repeats": 3,
+          "steps": [
+            {
+              "id": "BF72575F-B59B-496D-8FB8-A0FF95496713",
+              "name": "Tempo 140-155 bpm",
+              "role": "work",
+              "goal": "time",
+              "value": 240,
+              "alert": {
+                "kind": "heartRateRange",
+                "value": 140,
+                "upper": 155,
+                "unit": "countPerMinute",
+                "metric": "current"
+              }
+            },
+            {
+              "id": "E6463539-2401-4EFD-9162-1C6FA88612DA",
+              "name": "Recover 110-130 bpm",
+              "role": "recovery",
+              "goal": "time",
+              "value": 120,
+              "alert": {
+                "kind": "heartRateRange",
+                "value": 110,
+                "upper": 130,
+                "unit": "countPerMinute",
+                "metric": "current"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. BPM values are demonstration numbers; adjust before exercising.",
+      "warmup": {
+        "id": "495813F1-2726-4DA8-815F-9B3BAEB4A908",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "4EC4F4F0-CCCF-4C85-8598-14B6AD65EDE3",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "CC81515B-47CB-48EA-A6BA-A8D78141F319",
+      "name": "Track 400s - Pace Target",
+      "sport": "running",
+      "kind": "custom",
+      "unit": "meters",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "7A88A51B-AA08-4771-ACB2-34EEB6D0D20A",
+          "repeats": 6,
+          "steps": [
+            {
+              "id": "B1A3DF3C-E722-4F20-AC46-E3438517179F",
+              "name": "400 m at 5:00-5:30/km",
+              "role": "work",
+              "goal": "distance",
+              "value": 400,
+              "alert": {
+                "kind": "speedRange",
+                "value": 300,
+                "upper": 330,
+                "unit": "secondsPerKilometer",
+                "metric": "average"
+              }
+            },
+            {
+              "id": "631F9803-303E-4FB3-BC69-34F00BC34520",
+              "name": "Easy recovery",
+              "role": "recovery",
+              "goal": "time",
+              "value": 90
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. 400-meter repeats with an average pace target; pace requires movement.",
+      "warmup": {
+        "id": "4F9F0C5C-BA37-4AF4-B5A0-18B11FA4877B",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "7E96F1B9-47B1-48D7-BD56-8407FA274780",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "353258EF-DE78-4899-AC32-0E22D8E22869",
+      "name": "Run Cadence Builder",
+      "sport": "running",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "505FB408-EC8D-47F1-B6CA-2EBCDC3A3AB7",
+          "repeats": 4,
+          "steps": [
+            {
+              "id": "4B483C4B-2CB1-4980-B056-6EA46BDFE1CC",
+              "name": "Quick feet 165-175 spm",
+              "role": "work",
+              "goal": "time",
+              "value": 120,
+              "alert": {
+                "kind": "cadenceRange",
+                "value": 165,
+                "upper": 175,
+                "unit": "countPerMinute",
+                "metric": "current"
+              }
+            },
+            {
+              "id": "900519EE-70C7-48E4-838F-CFDC1FEA0143",
+              "name": "Easy jog",
+              "role": "recovery",
+              "goal": "time",
+              "value": 90
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Capture the cadence target. Cadence requires movement.",
+      "warmup": {
+        "id": "A1B705B3-B6C8-44F8-A263-5866E0921E38",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "AC0CB72A-535F-452B-B463-A86047918F39",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "CDFEF392-2136-4224-8C23-2F7DF0D267B7",
+      "name": "Ride Power Over-Unders",
+      "sport": "cycling",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "A216CE5F-337F-4E3E-B883-385488DD6CAE",
+          "repeats": 4,
+          "steps": [
+            {
+              "id": "DBD27BA8-C0C3-4F29-BD28-DCA53952DEE9",
+              "name": "Under 150-175 W",
+              "role": "work",
+              "goal": "time",
+              "value": 120,
+              "alert": {
+                "kind": "powerRange",
+                "value": 150,
+                "upper": 175,
+                "unit": "watts",
+                "metric": "average"
+              }
+            },
+            {
+              "id": "D8B68992-9EA1-42D1-8E85-8015EA61E682",
+              "name": "Over 200-225 W",
+              "role": "work",
+              "goal": "time",
+              "value": 60,
+              "alert": {
+                "kind": "powerRange",
+                "value": 200,
+                "upper": 225,
+                "unit": "watts",
+                "metric": "average"
+              }
+            },
+            {
+              "id": "BBF994AC-31B2-4772-AC7C-A891F452A7EF",
+              "name": "Easy spin",
+              "role": "recovery",
+              "goal": "time",
+              "value": 120
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Illustrative watt targets. Live cycling power requires compatible power equipment.",
+      "warmup": {
+        "id": "A751AF75-318F-4417-B5BA-1AA107D79D87",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "673026F2-362C-448C-BE83-CAEDB8DEA525",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "F72435A0-1059-4EC1-A523-112F9C450991",
+      "name": "Ride Power Zone Steps",
+      "sport": "cycling",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "CAD1A795-4CA7-4D12-BD7F-552A36683542",
+          "repeats": 1,
+          "steps": [
+            {
+              "id": "66770589-BA93-487B-8F60-F16EFC9A7B21",
+              "name": "Power Zone 2",
+              "role": "work",
+              "goal": "time",
+              "value": 180,
+              "alert": {
+                "kind": "powerZone",
+                "zone": 2
+              }
+            },
+            {
+              "id": "BF661AEF-3050-422A-9513-4297C274FAA0",
+              "name": "Power Zone 3",
+              "role": "work",
+              "goal": "time",
+              "value": 180,
+              "alert": {
+                "kind": "powerZone",
+                "zone": 3
+              }
+            },
+            {
+              "id": "FEE61FA2-79EA-48C4-A304-FDAF714B6535",
+              "name": "Power Zone 4",
+              "role": "work",
+              "goal": "time",
+              "value": 180,
+              "alert": {
+                "kind": "powerZone",
+                "zone": 4
+              }
+            },
+            {
+              "id": "4560D432-BA2D-4A08-A63B-9BA7E28B5276",
+              "name": "Easy spin",
+              "role": "recovery",
+              "goal": "time",
+              "value": 180
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Power zones follow the Watch cycling power settings. Live power requires compatible equipment.",
+      "warmup": {
+        "id": "D443C30C-C7EE-4A94-9AC0-3B93B6233912",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "B7F5FF47-9EB2-4B89-9ECA-51CEDBCE3B41",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "CAFD8FE3-975A-41D2-B3A3-C59C4AC5B23F",
+      "name": "Ride Cadence Changes",
+      "sport": "cycling",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": false,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "F1998247-36C8-4582-B3AD-901ECB7841B8",
+          "repeats": 3,
+          "steps": [
+            {
+              "id": "CA5F903E-162D-4FD5-892F-DCC9C917CF77",
+              "name": "Smooth 80-90 rpm",
+              "role": "work",
+              "goal": "time",
+              "value": 180,
+              "alert": {
+                "kind": "cadenceRange",
+                "value": 80,
+                "upper": 90,
+                "unit": "countPerMinute",
+                "metric": "current"
+              }
+            },
+            {
+              "id": "E49477D1-0F27-41E7-AEF6-6E6680991801",
+              "name": "Quick 95-105 rpm",
+              "role": "work",
+              "goal": "time",
+              "value": 60,
+              "alert": {
+                "kind": "cadenceRange",
+                "value": 95,
+                "upper": 105,
+                "unit": "countPerMinute",
+                "metric": "current"
+              }
+            },
+            {
+              "id": "B2965865-EF13-4703-963E-BFA1A636A396",
+              "name": "Easy spin",
+              "role": "recovery",
+              "goal": "time",
+              "value": 120
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Live cycling cadence requires compatible cadence equipment.",
+      "warmup": {
+        "id": "0B97A527-B6C9-4DEB-9C61-83101B41E181",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "1A31C269-0C8A-49D1-8424-7058DDDB4BD5",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "3263D063-B39E-4FF5-BACA-6BD440CA8B86",
+      "name": "Pool 100s - Send-Offs",
+      "sport": "swimming",
+      "kind": "custom",
+      "unit": "yards",
+      "indoor": true,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "76BF82BC-36EA-4475-B751-3D3F058A74FC",
+          "repeats": 6,
+          "steps": [
+            {
+              "id": "80590F21-CEA0-446E-9E3C-568F3FB08140",
+              "name": "100 yd on 2:15",
+              "role": "work",
+              "goal": "sendOff",
+              "value": 100,
+              "seconds": 135
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. 25-yard pool, 1,000 yards total. Each 100-yard send-off includes its rest within 2:15. Confirm the pool length on the Watch.",
+      "warmup": {
+        "id": "E2724B6F-14BC-49C7-AC45-E452F8E0A4C4",
+        "name": "Easy swim",
+        "role": "work",
+        "goal": "distance",
+        "value": 200
+      },
+      "cooldown": {
+        "id": "77B786E8-0658-4C10-8FBF-EDC1D2F8E13A",
+        "name": "Easy swim",
+        "role": "work",
+        "goal": "distance",
+        "value": 200
+      }
+    },
+    {
+      "id": "A88F5297-91B6-4617-9352-997F15A802A7",
+      "name": "Rowing 500s",
+      "sport": "rowing",
+      "kind": "custom",
+      "unit": "meters",
+      "indoor": true,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "48DF97CC-3D2D-4439-B36E-924FD0BEF277",
+          "repeats": 4,
+          "steps": [
+            {
+              "id": "C55A2D65-C497-405D-A81C-064743356B27",
+              "name": "Row 500 m",
+              "role": "work",
+              "goal": "distance",
+              "value": 500
+            },
+            {
+              "id": "71AE405A-631A-4DF1-8F64-95DF15BC1B94",
+              "name": "Easy recovery",
+              "role": "recovery",
+              "goal": "time",
+              "value": 90
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Distance needs a supported rowing data source; preview can still show the prescription.",
+      "warmup": {
+        "id": "A470FF53-4A2E-4D54-8951-A3BD13083081",
+        "name": "Easy warm-up",
+        "role": "work",
+        "goal": "time",
+        "value": 300
+      },
+      "cooldown": {
+        "id": "057AC29E-B1A4-4383-AAAC-83BCDC4944AC",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "43A73318-324D-4384-9569-A369EDE54AFD",
+      "name": "HIIT 40-20",
+      "sport": "hiit",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": true,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "98E7F636-1EC2-49AF-A84A-61FD75A4139F",
+          "repeats": 5,
+          "steps": [
+            {
+              "id": "9AF3D252-47CB-4E07-90E5-F1AEEFC8B565",
+              "name": "Squats",
+              "role": "work",
+              "goal": "time",
+              "value": 40
+            },
+            {
+              "id": "5935571F-3E12-47F5-B010-8F93194FB5B4",
+              "name": "Rest",
+              "role": "recovery",
+              "goal": "time",
+              "value": 20
+            },
+            {
+              "id": "EAF2BDA4-7772-48D8-92A5-E71B879EE282",
+              "name": "Mountain climbers",
+              "role": "work",
+              "goal": "time",
+              "value": 40
+            },
+            {
+              "id": "659926D3-4402-4FA5-B052-387021295F83",
+              "name": "Rest",
+              "role": "recovery",
+              "goal": "time",
+              "value": 20
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Timed exercise cues demonstrate work/rest transitions.",
+      "warmup": {
+        "id": "D929514D-8A88-4BA7-8D1F-7C000062D9FD",
+        "name": "Gentle mobility",
+        "role": "work",
+        "goal": "time",
+        "value": 120
+      },
+      "cooldown": {
+        "id": "0D568DE4-5FEE-430C-97D2-9215C35D6239",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 120
+      }
+    },
+    {
+      "id": "8946CB10-D577-4601-BF84-0170CCBC1523",
+      "name": "Strength Circuit",
+      "sport": "strength",
+      "kind": "custom",
+      "unit": "miles",
+      "indoor": true,
+      "poolLength": 25,
+      "blocks": [
+        {
+          "id": "D3198FD4-7339-4400-801A-41D75ACA07F0",
+          "repeats": 3,
+          "steps": [
+            {
+              "id": "E0FFEEFD-8B22-4F06-A246-9C944D8DF763",
+              "name": "Squat - 8 reps",
+              "role": "work",
+              "goal": "open"
+            },
+            {
+              "id": "F3424547-8926-4BD3-9928-DF1E798B1E68",
+              "name": "Rest",
+              "role": "recovery",
+              "goal": "time",
+              "value": 45
+            },
+            {
+              "id": "204E8F16-2D1D-42FC-9E49-45FC7DB67FDC",
+              "name": "Push-up - 8 reps",
+              "role": "work",
+              "goal": "open"
+            },
+            {
+              "id": "BE6BD828-2D33-42FE-8A65-DF0ABB1FB266",
+              "name": "Rest",
+              "role": "recovery",
+              "goal": "time",
+              "value": 45
+            },
+            {
+              "id": "359BBA35-06A0-4861-AB05-439E0EB6822E",
+              "name": "Row - 10 reps",
+              "role": "work",
+              "goal": "open"
+            },
+            {
+              "id": "46F5BFCD-5ACF-4A3D-B239-0DC53B6B0FD3",
+              "name": "Rest",
+              "role": "recovery",
+              "goal": "time",
+              "value": 60
+            }
+          ]
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Advance each open exercise step manually. Rep counts are instructions; the Watch does not count these reps.",
+      "warmup": {
+        "id": "7F83883B-278D-4D76-8CA3-ECBC6BAC82EE",
+        "name": "Easy mobility",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      },
+      "cooldown": {
+        "id": "306A2E51-EDE7-44F1-9DAA-54A138C379DE",
+        "name": "Easy cooldown",
+        "role": "work",
+        "goal": "time",
+        "value": 180
+      }
+    },
+    {
+      "id": "A86D0A72-C64A-4834-8C37-5AFEE15D9292",
+      "name": "5K Pacer - 30 Minutes",
+      "sport": "running",
+      "kind": "pacer",
+      "unit": "kilometers",
+      "indoor": false,
+      "pacerDistance": 5,
+      "pacerTime": 1800,
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Apple may display its own title for pacer workouts.",
+      "poolLength": 25,
+      "blocks": []
+    },
+    {
+      "id": "1DF3BD06-4D1B-4838-964D-AD4F44E37FA8",
+      "name": "Swim Bike Run",
+      "sport": "running",
+      "kind": "swimBikeRun",
+      "unit": "kilometers",
+      "indoor": false,
+      "activities": [
+        {
+          "sport": "swimming",
+          "location": "outdoor",
+          "swimmingLocation": "openWater"
+        },
+        {
+          "sport": "cycling",
+          "location": "outdoor"
+        },
+        {
+          "sport": "running",
+          "location": "outdoor"
+        }
+      ],
+      "notes": "Screenshot example with illustrative targets, not a personalized training prescription. Heart-rate zones use your Watch settings. Recording without exercise will not generate realistic live metrics. Multisport legs have no prescribed goals or alerts. Capture the leg sequence and transitions.",
+      "poolLength": 25,
+      "blocks": []
+    }
+  ],
+  "packs": [
+    {
+      "id": "E4081181-A5CA-481B-9CF8-3EC7227E4430",
+      "kind": "collection",
+      "name": "Watch Workout Showcase",
+      "author": "Watch Workout Pro",
+      "summary": "14 screenshot examples: heart-rate zones and BPM ranges, pace, cadence, cycling power and power zones, pool send-offs, rowing, HIIT, strength, a 5K pacer, and multisport. Targets are illustrative. Importing does not schedule workouts; send selected examples to your Watch separately.",
+      "slots": [
+        {
+          "id": "B5131F5A-AFC8-4AA7-B8F6-DB0D39DD066A",
+          "workoutID": "6AFFE020-9D96-4DAA-9783-392FB7D3849C",
+          "week": 1
+        },
+        {
+          "id": "27FE619A-BD58-4014-BE3C-51F9391F27C5",
+          "workoutID": "84C8DE58-E196-420D-87F3-4D9D63B599FA",
+          "week": 1
+        },
+        {
+          "id": "21045862-18E6-4E11-B478-3FE3373F02CE",
+          "workoutID": "D034F902-1B62-4954-871C-D36B325AFBBF",
+          "week": 1
+        },
+        {
+          "id": "72E3468E-CE25-43B2-BA35-BCA0C0BA41BE",
+          "workoutID": "CC81515B-47CB-48EA-A6BA-A8D78141F319",
+          "week": 1
+        },
+        {
+          "id": "48357AB8-B5D8-40E3-981F-CA66B8E6EF6B",
+          "workoutID": "353258EF-DE78-4899-AC32-0E22D8E22869",
+          "week": 1
+        },
+        {
+          "id": "A8CE3C14-6055-4174-8C34-5A9835DC9FDB",
+          "workoutID": "CDFEF392-2136-4224-8C23-2F7DF0D267B7",
+          "week": 1
+        },
+        {
+          "id": "60487E34-D30D-48AB-82AC-B1A8E6218B9E",
+          "workoutID": "F72435A0-1059-4EC1-A523-112F9C450991",
+          "week": 1
+        },
+        {
+          "id": "87534F6A-1BD4-4600-87E6-12FBD3ED083B",
+          "workoutID": "CAFD8FE3-975A-41D2-B3A3-C59C4AC5B23F",
+          "week": 1
+        },
+        {
+          "id": "136B029C-A9F6-49BD-87EB-448C0841C17C",
+          "workoutID": "3263D063-B39E-4FF5-BACA-6BD440CA8B86",
+          "week": 1
+        },
+        {
+          "id": "4DFE2764-6FFA-4868-850C-14FF72D43B02",
+          "workoutID": "A88F5297-91B6-4617-9352-997F15A802A7",
+          "week": 1
+        },
+        {
+          "id": "F926BDAA-B4C5-4AC9-BA95-E8DE5EE7DCE2",
+          "workoutID": "43A73318-324D-4384-9569-A369EDE54AFD",
+          "week": 1
+        },
+        {
+          "id": "5FC15EE8-976B-4FF7-A9B7-1DEF1E1D4B99",
+          "workoutID": "8946CB10-D577-4601-BF84-0170CCBC1523",
+          "week": 1
+        },
+        {
+          "id": "FC07F0D5-C179-47CB-9291-AFAA2FF63B76",
+          "workoutID": "A86D0A72-C64A-4834-8C37-5AFEE15D9292",
+          "week": 1
+        },
+        {
+          "id": "01ACF3F5-3A9B-40A7-932F-C13616069DDD",
+          "workoutID": "1DF3BD06-4D1B-4838-964D-AD4F44E37FA8",
+          "week": 1
+        }
+      ]
+    }
+  ]
+}

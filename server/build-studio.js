@@ -1,0 +1,10 @@
+import Ajv from 'ajv/dist/2020.js';
+import formats from 'ajv-formats';
+import standalone from 'ajv/dist/standalone/index.js';
+import {build} from 'esbuild';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('.',import.meta.url));
+const schema=JSON.parse(readFileSync(root+'../docs/workout-bundle.schema.json'));
+const ajv=new Ajv({code:{source:true}});formats(ajv);
+await build({stdin:{contents:standalone(ajv,ajv.compile(schema)),resolveDir:root,sourcefile:'validator.cjs'},bundle:true,format:'esm',minify:true,outfile:root+'../catalog/studio/schema.js',platform:'browser'});
