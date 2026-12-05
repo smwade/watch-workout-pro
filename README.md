@@ -17,3 +17,5 @@ The Node.js service implements the OAuth/MCP connector and browser-readable work
 ## License
 
 [Apache License 2.0](LICENSE). Third-party dependencies and Apple platform components retain their respective licenses.
+
+See the [trademark policy](TRADEMARK.md) when distributing a fork.
