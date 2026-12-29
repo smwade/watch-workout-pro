@@ -1,8 +1,14 @@
 # Watch Workout Pro
 
-Create, import, share, and schedule structured workouts on iPhone. Apple’s Workout app runs and records the sessions on your paired Apple Watch. All features are free, including AI-assisted creation and weekly repeats.
+Create, import, share, and schedule structured workouts on iPhone. Apple’s Workout app runs and records the sessions on your paired Apple Watch.
 
 [App Store](https://apps.apple.com/app/id6822902745) · [Support](https://pulshealth.com/watch-workout-pro/support/) · [Privacy](https://pulshealth.com/watch-workout-pro/privacy/)
+
+## Free and Pro
+
+The App Store app is free to download. The free allowance is a lifetime total of 5 workouts, all of which can use AI, and 2 scheduled sessions. Editing and sharing saved workouts stays free.
+
+Pro removes those limits and adds weekly repeats. In the US it costs $1.99 a month or $19.99 once for Lifetime.
 
 ## Build the iPhone app
 
